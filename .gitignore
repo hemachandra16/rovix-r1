@@ -1,0 +1,108 @@
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+#  Environment & Secrets
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+.env
+.env.local
+.env.production
+*.env
+
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+#  Python
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+*.egg
+
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+#  Virtual Environments
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+venv/
+.venv/
+qlora_env/
+cad_env/
+
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+#  Node / Frontend
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+node_modules/
+robo-gpt-ui/node_modules/
+robo-gpt-ui/dist/
+robo-gpt-ui/.env
+
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+#  Model Weights & Adapters
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# deepseek_robotics_lora_adapter/ is committed (71MB, under GitHub limit)
+*.bin
+!deepseek_robotics_lora_adapter/*.bin
+*.safetensors
+!deepseek_robotics_lora_adapter/*.safetensors
+*.pt
+*.gguf
+*.onnx
+
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+#  Vector Store (rebuild locally)
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+vector_store/
+
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+#  Training Data
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+*.jsonl
+*.jsonl.bak
+deepseek_robotics_training/
+qwen_robotics_training/
+
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+#  Runtime / Generated
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+uploads/
+cad_outputs/
+*.log
+
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+#  OS / IDE
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+.DS_Store
+Thumbs.db
+*.mp4
+.vscode/
+.idea/
+
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+#  Dev Tooling (GSD / Gemini)
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+.agent/
+.agents/
+.gemini/
+.gsd/
+adapters/
+GSD-STYLE.md
+PROJECT_RULES.md
+docs/
+scripts/
+
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+#  Large data (413MB+ RAG source)
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+RAG dataset/
+
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+#  Misc / One-off scripts
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+audit_report*.txt
+audit_v2.py
+_test_startup.py
+*.resolved
+phase1_audit_report.md
+backend\ run.txt
+frontend\ run.txt
+model_capabilities.yaml
+processed_text/
+processed_chunks/

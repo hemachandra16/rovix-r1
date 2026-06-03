@@ -1,0 +1,4 @@
+# ROS Agent Test Environment
+__pycache__/
+*.pyc
+.env

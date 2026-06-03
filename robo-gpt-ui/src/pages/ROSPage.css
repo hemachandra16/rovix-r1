@@ -1,0 +1,475 @@
+/* ═══════════════════════════════════════════════
+   ROSPage.css — ROS Workspace dark-themed styles
+   ═══════════════════════════════════════════════ */
+
+/* ── xterm base styles ── */
+@import 'xterm/css/xterm.css';
+
+/* ── Page root ── */
+.ros-page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #08090a;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ── Top bar ── */
+.ros-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  border-bottom: 1px solid #21262d;
+  background: #0d1117;
+  min-height: 52px;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.ros-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ros-topbar-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(37, 99, 235, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ros-topbar-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #f0f6fc;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.ros-topbar-center {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ros-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border: 1px solid #21262d;
+  background: #161b22;
+  color: #8b949e;
+}
+
+.ros-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.ros-status-dot.online {
+  background: #3fb950;
+  box-shadow: 0 0 6px rgba(63, 185, 80, 0.5);
+}
+
+.ros-status-dot.offline {
+  background: #f85149;
+  box-shadow: 0 0 6px rgba(248, 81, 73, 0.5);
+}
+
+.ros-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ros-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid #21262d;
+  background: #161b22;
+  color: #c9d1d9;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 150ms ease;
+  white-space: nowrap;
+}
+
+.ros-btn:hover {
+  background: rgba(37, 99, 235, 0.1);
+  border-color: #2563eb;
+  color: #f0f6fc;
+}
+
+.ros-btn-primary {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #fff;
+}
+
+.ros-btn-primary:hover {
+  background: #1d4ed8;
+}
+
+/* ── Main panels container ── */
+.ros-panels {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* ── Terminal panel (left) ── */
+.ros-terminal-panel {
+  flex: 0 0 60%;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #21262d;
+  background: #0d1117;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.ros-terminal-container {
+  flex: 1;
+  padding: 8px;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.ros-terminal-container .xterm {
+  height: 100%;
+}
+
+.ros-terminal-container .xterm-viewport {
+  overflow-y: auto !important;
+}
+
+/* ── Agent panel (right) ── */
+.ros-agent-panel {
+  flex: 0 0 40%;
+  display: flex;
+  flex-direction: column;
+  background: #0d1117;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* ── Agent messages area (top 60%) ── */
+.ros-agent-messages {
+  flex: 0 0 60%;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-bottom: 1px solid #21262d;
+}
+
+.ros-agent-messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ros-agent-messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ros-agent-messages::-webkit-scrollbar-thumb {
+  background: #21262d;
+  border-radius: 3px;
+}
+
+/* ── Message types ── */
+.ros-msg {
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #c9d1d9;
+  background: #161b22;
+  border-left: 3px solid transparent;
+  word-break: break-word;
+}
+
+.ros-msg.plan {
+  border-left-color: #2563eb;
+  background: rgba(37, 99, 235, 0.06);
+}
+
+.ros-msg.status {
+  border-left-color: #484f58;
+  color: #8b949e;
+  background: rgba(72, 79, 88, 0.08);
+}
+
+.ros-msg.error {
+  border-left-color: #f85149;
+  background: rgba(248, 81, 73, 0.06);
+}
+
+.ros-msg.success {
+  border-left-color: #3fb950;
+  background: rgba(63, 185, 80, 0.06);
+}
+
+.ros-msg.user {
+  border-left-color: #8b949e;
+  background: rgba(139, 148, 158, 0.06);
+}
+
+.ros-msg.done {
+  border-left-color: #3fb950;
+  background: rgba(63, 185, 80, 0.08);
+  font-weight: 600;
+  color: #3fb950;
+}
+
+.ros-msg-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #484f58;
+  font-size: 13px;
+  font-style: italic;
+}
+
+/* ── Chat input area (bottom 40%) ── */
+.ros-chat-input-area {
+  flex: 0 0 40%;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  gap: 10px;
+}
+
+.ros-proceed-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 24px;
+  border-radius: 10px;
+  border: 1px solid #3fb950;
+  background: rgba(63, 185, 80, 0.12);
+  color: #3fb950;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 200ms ease;
+  animation: fadeIn 150ms ease;
+  flex-shrink: 0;
+}
+
+.ros-proceed-btn:hover {
+  background: #3fb950;
+  color: #fff;
+}
+
+.ros-chat-textarea {
+  flex: 1;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #21262d;
+  background: #161b22;
+  color: #f0f6fc;
+  font-size: 13px;
+  font-family: inherit;
+  resize: none;
+  outline: none;
+  line-height: 1.5;
+  transition: border-color 150ms ease;
+}
+
+.ros-chat-textarea:focus {
+  border-color: #2563eb;
+}
+
+.ros-chat-textarea::placeholder {
+  color: #484f58;
+}
+
+.ros-chat-textarea:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ros-send-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 24px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 200ms ease;
+  background: #2563eb;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.ros-send-btn:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.ros-send-btn:disabled {
+  background: #161b22;
+  color: #484f58;
+  cursor: not-allowed;
+}
+
+/* ── Permission modal ── */
+.ros-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 150ms ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.ros-modal {
+  background: #161b22;
+  border: 1px solid #21262d;
+  border-radius: 14px;
+  padding: 28px;
+  max-width: 480px;
+  width: 90%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: slideUp 200ms ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(16px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.ros-modal h2 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #f0f6fc;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ros-modal-command {
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #0d1117;
+  border: 1px solid #21262d;
+  font-family: 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+  font-size: 12.5px;
+  color: #c9d1d9;
+  line-height: 1.5;
+  word-break: break-all;
+}
+
+.ros-modal-reason {
+  font-size: 13px;
+  color: #8b949e;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.ros-modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.ros-modal-allow {
+  padding: 9px 20px;
+  border-radius: 8px;
+  border: none;
+  background: #3fb950;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+
+.ros-modal-allow:hover {
+  background: #2ea043;
+}
+
+.ros-modal-deny {
+  padding: 9px 20px;
+  border-radius: 8px;
+  border: 1px solid #f85149;
+  background: transparent;
+  color: #f85149;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.ros-modal-deny:hover {
+  background: rgba(248, 81, 73, 0.1);
+}
+
+/* ── Responsive (small screens) ── */
+@media (max-width: 768px) {
+  .ros-panels {
+    flex-direction: column;
+  }
+
+  .ros-terminal-panel {
+    flex: 0 0 50%;
+    border-right: none;
+    border-bottom: 1px solid #21262d;
+  }
+
+  .ros-agent-panel {
+    flex: 0 0 50%;
+  }
+
+  .ros-topbar {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 14px;
+  }
+
+  .ros-topbar-center {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+}
